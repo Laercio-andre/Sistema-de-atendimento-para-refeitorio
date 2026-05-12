@@ -1,0 +1,79 @@
+<!-- admin/settings.html -->
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="sidebar-brand"><span>🍽</span><span>Refeitório</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="#!/dashboard">📊 Dashboard</a></li>
+      <li><a href="#!/admin/users">👥 Utilizadores</a></li>
+      <li><a href="#!/admin/queues">📋 Filas</a></li>
+      <li><a href="#!/admin/reports">📈 Relatórios</a></li>
+      <li><a href="#!/admin/settings" class="active">⚙️ Configurações</a></li>
+    </ul>
+  </nav>
+  <div class="content-wrap">
+    <header class="topbar"><span class="topbar-title">{{lang.settings}}</span></header>
+    <main class="main-content">
+      <div class="page-title">{{lang.settings}}</div>
+
+      <div class="alert alert-success" ng-if="success">{{success}}</div>
+      <div class="alert alert-error"   ng-if="error">{{error}}</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Configurações gerais</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nome da aplicação</label>
+            <input class="form-control" type="text" ng-model="settings.app_name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Idioma padrão</label>
+            <select class="form-control" ng-model="settings.default_lang">
+              <option value="pt">Português</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Hora de reset das senhas</label>
+            <input class="form-control" type="time" ng-model="settings.ticket_reset_hour">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Máximo de senhas por fila/dia</label>
+            <input class="form-control" type="number" ng-model="settings.max_per_queue">
+          </div>
+        </div>
+
+        <hr class="separator">
+        <div class="card-title" style="margin-bottom:16px">Configurações SMTP (e-mail)</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Servidor SMTP</label>
+            <input class="form-control" type="text" ng-model="settings.smtp_host" placeholder="smtp.gmail.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Porta</label>
+            <input class="form-control" type="number" ng-model="settings.smtp_port" placeholder="587">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Utilizador SMTP</label>
+            <input class="form-control" type="text" ng-model="settings.smtp_user">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha SMTP</label>
+            <input class="form-control" type="password" ng-model="settings.smtp_pass">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" ng-click="save()">💾 {{lang.save}}</button>
+      </div>
+    </main>
+  </div>
+</div>

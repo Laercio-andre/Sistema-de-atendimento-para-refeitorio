@@ -1,0 +1,83 @@
+<!-- admin/reports.html -->
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="sidebar-brand"><span>🍽</span><span>Refeitório</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="#!/dashboard">📊 Dashboard</a></li>
+      <li><a href="#!/admin/users">👥 Utilizadores</a></li>
+      <li><a href="#!/admin/queues">📋 Filas</a></li>
+      <li><a href="#!/admin/reports" class="active">📈 Relatórios</a></li>
+      <li><a href="#!/admin/settings">⚙️ Configurações</a></li>
+    </ul>
+  </nav>
+  <div class="content-wrap">
+    <header class="topbar"><span class="topbar-title">{{lang.reports}}</span></header>
+    <main class="main-content">
+      <div class="page-title">{{lang.reports}}</div>
+
+      <!-- Filtros -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="d-flex align-c gap-16" style="flex-wrap:wrap">
+          <div class="form-group mb-0">
+            <label class="form-label">{{lang.date_from}}</label>
+            <input class="form-control" type="date" ng-model="from">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{{lang.date_to}}</label>
+            <input class="form-control" type="date" ng-model="to">
+          </div>
+          <div style="margin-top:22px">
+            <button class="btn btn-primary" ng-click="load()">Actualizar</button>
+          </div>
+          <div style="margin-top:22px;display:flex;gap:8px">
+            <button class="btn btn-outline" ng-click="exportCsv()">📥 {{lang.export_csv}}</button>
+            <button class="btn btn-outline" ng-click="exportPdf()">🖨 {{lang.export_pdf}}</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela resumo diário -->
+      <div class="card" ng-if="daily">
+        <div class="card-header">
+          <span class="card-title">Resumo — {{daily.date}}</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fila</th>
+                <th>Total emitidas</th>
+                <th>Atendidas</th>
+                <th>Ignoradas</th>
+                <th>Em espera</th>
+                <th>Tempo médio (min)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="q in daily.queues">
+                <td class="fw-600">{{q.queue_name}}</td>
+                <td>{{q.total || 0}}</td>
+                <td>
+                  <span class="badge badge-success">{{q.served || 0}}</span>
+                </td>
+                <td>
+                  <span class="badge badge-warning">{{q.skipped || 0}}</span>
+                </td>
+                <td>{{q.waiting || 0}}</td>
+                <td>
+                  <span ng-if="q.avg_wait_sec">{{(q.avg_wait_sec / 60) | number:1}} min</span>
+                  <span ng-if="!q.avg_wait_sec" class="text-muted">—</span>
+                </td>
+              </tr>
+              <tr ng-if="daily.queues.length === 0">
+                <td colspan="6" class="text-center text-muted" style="padding:24px">
+                  Sem dados para este período
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

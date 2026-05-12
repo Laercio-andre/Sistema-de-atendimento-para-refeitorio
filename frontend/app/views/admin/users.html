@@ -1,0 +1,108 @@
+<!-- admin/users.html -->
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="sidebar-brand"><span>🍽</span><span>Refeitório</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="#!/dashboard">📊 {{lang.dashboard}}</a></li>
+      <li><a href="#!/admin/users" class="active">👥 {{lang.users}}</a></li>
+      <li><a href="#!/admin/queues">📋 Filas</a></li>
+      <li><a href="#!/admin/reports">📈 {{lang.reports}}</a></li>
+      <li><a href="#!/admin/settings">⚙️ {{lang.settings}}</a></li>
+    </ul>
+  </nav>
+  <div class="content-wrap">
+    <header class="topbar">
+      <span class="topbar-title">{{lang.users}}</span>
+    </header>
+    <main class="main-content">
+      <div class="page-title">{{lang.users}}</div>
+
+      <div class="alert alert-error" ng-if="error">{{error}}</div>
+
+      <!-- Filtros + criar -->
+      <div class="d-flex align-c justify-sb gap-12 mt-16" style="margin-bottom:16px">
+        <input class="form-control" style="max-width:280px" type="text"
+               placeholder="{{lang.search}}…" ng-model="search" ng-change="doSearch()">
+        <button class="btn btn-primary" ng-click="openCreate(); showForm=true">+ {{lang.create}}</button>
+      </div>
+
+      <!-- Formulário criar/editar -->
+      <div class="card" ng-if="showForm" style="margin-bottom:20px">
+        <div class="card-header">
+          <span class="card-title">{{editing ? lang.edit : lang.create}} {{lang.users | lowercase}}</span>
+          <button class="btn btn-outline btn-sm" ng-click="showForm=false">{{lang.cancel}}</button>
+        </div>
+        <div class="form-row">
+          <div class="form-group mb-0">
+            <label class="form-label">{{lang.name}}</label>
+            <input class="form-control" type="text" ng-model="form.name">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{{lang.email}}</label>
+            <input class="form-control" type="email" ng-model="form.email">
+          </div>
+        </div>
+        <div class="form-row mt-16">
+          <div class="form-group mb-0">
+            <label class="form-label">{{lang.password}} {{editing ? '(deixar em branco para manter)' : ''}}</label>
+            <input class="form-control" type="password" ng-model="form.password">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">{{lang.role}}</label>
+            <select class="form-control" ng-model="form.role">
+              <option value="admin">{{lang.role_admin}}</option>
+              <option value="operator">{{lang.role_operator}}</option>
+              <option value="cashier">{{lang.role_cashier}}</option>
+              <option value="user">{{lang.role_user}}</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:18px">
+          <button class="btn btn-primary" ng-click="save(); showForm=false">{{lang.save}}</button>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>{{lang.name}}</th><th>{{lang.email}}</th>
+                <th>{{lang.role}}</th><th>{{lang.status}}</th><th>{{lang.actions}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="u in users">
+                <td>{{u.id}}</td>
+                <td class="fw-600">{{u.name}}</td>
+                <td>{{u.email}}</td>
+                <td>
+                  <span class="badge"
+                    ng-class="{'badge-info':u.role==='admin','badge-success':u.role==='operator','badge-warning':u.role==='cashier','badge-gray':u.role==='user'}">
+                    {{lang['role_'+u.role]}}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge" ng-class="u.is_active ? 'badge-success' : 'badge-danger'">
+                    {{u.is_active ? lang.active : lang.inactive}}
+                  </span>
+                </td>
+                <td class="d-flex gap-8">
+                  <button class="btn btn-outline btn-sm" ng-click="openEdit(u); showForm=true">{{lang.edit}}</button>
+                  <button class="btn btn-secondary btn-sm" ng-click="toggle(u)">
+                    {{u.is_active ? 'Desactivar' : 'Activar'}}
+                  </button>
+                  <button class="btn btn-danger btn-sm" ng-click="remove(u)">{{lang.delete}}</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:12px 0;color:var(--text-muted);font-size:.85rem">
+          Total: {{total}} utilizadores
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

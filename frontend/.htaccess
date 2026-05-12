@@ -1,0 +1,17 @@
+# frontend/.htaccess
+Options -Indexes
+RewriteEngine On
+
+# Serve index.html para qualquer rota (SPA AngularJS)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [QSA,L]
+
+# Cache de assets estáticos
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css              "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/png             "access plus 1 month"
+    ExpiresByType image/svg+xml        "access plus 1 month"
+</IfModule>

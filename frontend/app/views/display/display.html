@@ -1,0 +1,64 @@
+<!-- display/display.html — Visor público (sem autenticação) -->
+<div class="display-wrap" ng-style="{'background': currentTheme === 'dark' ? 'var(--bg)' : 'var(--bg)'}">
+
+  <!-- Cabeçalho -->
+  <div style="position:absolute;top:24px;left:0;right:0;text-align:center">
+    <div style="font-size:1rem;font-weight:700;color:var(--primary);letter-spacing:.08em;text-transform:uppercase">
+      🍽 Sistema de Fila — Refeitório
+    </div>
+  </div>
+
+  <!-- Nome da fila -->
+  <div class="display-queue-name" ng-if="queue">
+    {{queue.name}}
+  </div>
+
+  <!-- Senha chamada -->
+  <div ng-if="current">
+    <div style="font-size:.9rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px">
+      {{lang.current_ticket}}
+    </div>
+    <div class="display-ticket">{{current.code}}</div>
+    <div class="display-label" ng-if="current.called_at">
+      Chamada às {{current.called_at | date:'HH:mm:ss'}}
+    </div>
+  </div>
+
+  <!-- Sem senha chamada -->
+  <div ng-if="!current" style="text-align:center">
+    <div style="font-size:4rem;opacity:.3">🎫</div>
+    <div class="text-muted" style="font-size:1.1rem;margin-top:12px">{{lang.no_tickets}}</div>
+  </div>
+
+  <!-- Contagem em espera -->
+  <div class="display-waiting" ng-if="queue">
+    <span class="badge badge-info" style="font-size:.95rem;padding:6px 16px">
+      {{waiting}} {{lang.waiting}}
+    </span>
+  </div>
+
+  <!-- Status da fila -->
+  <div class="display-status" ng-if="queue">
+    <span class="badge"
+      ng-class="{'badge-success':queue.status==='open','badge-warning':queue.status==='paused','badge-gray':queue.status==='closed'}">
+      Fila {{lang[queue.status] | lowercase}}
+    </span>
+  </div>
+
+  <!-- Rodapé com relógio -->
+  <div style="position:absolute;bottom:24px;right:32px;font-size:.88rem;color:var(--text-muted)">
+    <span ng-bind="currentTime"></span>
+  </div>
+</div>
+
+<script>
+  // Relógio em tempo real no visor
+  (function tick() {
+    const el = document.querySelector('[ng-bind="currentTime"]');
+    if (el) {
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString('pt-AO');
+    }
+    setTimeout(tick, 1000);
+  })();
+</script>

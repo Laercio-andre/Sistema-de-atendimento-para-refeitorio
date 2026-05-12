@@ -1,0 +1,67 @@
+<!-- admin/queues.html -->
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="sidebar-brand"><span>🍽</span><span>Refeitório</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="#!/dashboard">📊 Dashboard</a></li>
+      <li><a href="#!/admin/users">👥 Utilizadores</a></li>
+      <li><a href="#!/admin/queues" class="active">📋 Filas</a></li>
+      <li><a href="#!/admin/reports">📈 Relatórios</a></li>
+      <li><a href="#!/admin/settings">⚙️ Configurações</a></li>
+    </ul>
+  </nav>
+  <div class="content-wrap">
+    <header class="topbar"><span class="topbar-title">Gestão de Filas</span></header>
+    <main class="main-content">
+      <div class="page-title">Filas</div>
+      <div class="alert alert-error" ng-if="error">{{error}}</div>
+
+      <!-- Criar fila -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-title" style="margin-bottom:14px">Nova fila</div>
+        <div class="form-row">
+          <div class="form-group mb-0">
+            <label class="form-label">Nome da fila</label>
+            <input class="form-control" type="text" ng-model="form.name" placeholder="Ex: Almoço">
+          </div>
+          <div class="form-group mb-0">
+            <label class="form-label">Prefixo (ex: A, B, AL)</label>
+            <input class="form-control" type="text" ng-model="form.prefix" placeholder="A" maxlength="3" style="max-width:100px">
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px" ng-click="create()">+ Criar fila</button>
+      </div>
+
+      <!-- Lista -->
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Nome</th><th>Prefixo</th><th>Estado</th><th>Em espera</th><th>Senha actual</th><th>Acções</th></tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="q in queues">
+                <td>{{q.id}}</td>
+                <td class="fw-600">{{q.name}}</td>
+                <td><code>{{q.prefix}}</code></td>
+                <td>
+                  <span class="badge" ng-class="{'badge-success':q.status==='open','badge-warning':q.status==='paused','badge-gray':q.status==='closed'}">
+                    {{q.status}}
+                  </span>
+                </td>
+                <td>{{q.waiting_count || 0}}</td>
+                <td><strong>{{q.current_ticket || '—'}}</strong></td>
+                <td class="d-flex gap-8">
+                  <button class="btn btn-outline btn-sm"  ng-click="setStatus(q,'open')"   ng-if="q.status!=='open'">Abrir</button>
+                  <button class="btn btn-secondary btn-sm" ng-click="setStatus(q,'paused')" ng-if="q.status==='open'">Pausar</button>
+                  <button class="btn btn-secondary btn-sm" ng-click="setStatus(q,'closed')" ng-if="q.status!=='closed'">Fechar</button>
+                  <button class="btn btn-danger btn-sm"   ng-click="remove(q)">Eliminar</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

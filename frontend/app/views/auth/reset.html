@@ -1,0 +1,21 @@
+<!-- reset.html -->
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>🔒 {{lang.reset_password}}</h1>
+    </div>
+    <div class="alert alert-error"   ng-if="error">{{error}}</div>
+    <div class="alert alert-success" ng-if="success">{{success}}</div>
+    <div class="form-group">
+      <label class="form-label">{{lang.new_password}}</label>
+      <input class="form-control" type="password" ng-model="data.password">
+    </div>
+    <div class="form-group">
+      <label class="form-label">{{lang.confirm_password}}</label>
+      <input class="form-control" type="password" ng-model="data.password_confirm">
+    </div>
+    <button class="btn btn-primary w-100" ng-click="reset()" ng-disabled="loading">
+      {{loading ? lang.loading : lang.reset_password}}
+    </button>
+  </div>
+</div>

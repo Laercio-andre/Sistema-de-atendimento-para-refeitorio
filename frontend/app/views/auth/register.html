@@ -1,0 +1,39 @@
+<!-- register.html -->
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>🍽 {{lang.app_name}}</h1>
+      <p>{{lang.register}}</p>
+    </div>
+    <div class="alert alert-error"   ng-if="error">{{error}}</div>
+    <div class="alert alert-success" ng-if="success">{{success}}</div>
+
+    <div class="form-group">
+      <label class="form-label">{{lang.name}}</label>
+      <input class="form-control" type="text" ng-model="user.name" placeholder="Seu nome completo">
+    </div>
+    <div class="form-group">
+      <label class="form-label">{{lang.email}}</label>
+      <input class="form-control" type="email" ng-model="user.email">
+    </div>
+    <div class="form-row">
+      <div class="form-group mb-0">
+        <label class="form-label">{{lang.password}}</label>
+        <input class="form-control" type="password" ng-model="user.password">
+      </div>
+      <div class="form-group mb-0">
+        <label class="form-label">{{lang.confirm_password}}</label>
+        <input class="form-control" type="password" ng-model="user.confirm_password">
+      </div>
+    </div>
+    <div style="margin-top:18px">
+      <button class="btn btn-primary w-100" ng-click="register()" ng-disabled="loading">
+        {{loading ? lang.loading : lang.register}}
+      </button>
+    </div>
+    <hr class="separator">
+    <div class="text-center" style="font-size:.88rem">
+      Já tem conta? <a href="#!/login">{{lang.login}}</a>
+    </div>
+  </div>
+</div>

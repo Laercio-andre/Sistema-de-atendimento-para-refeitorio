@@ -1,0 +1,20 @@
+<!-- forgot.html -->
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>🔑 {{lang.forgot_password}}</h1>
+      <p>Introduza o seu e-mail para receber o link</p>
+    </div>
+    <div class="alert alert-error"   ng-if="error">{{error}}</div>
+    <div class="alert alert-success" ng-if="success">{{success}}</div>
+    <div class="form-group">
+      <label class="form-label">{{lang.email}}</label>
+      <input class="form-control" type="email" ng-model="email">
+    </div>
+    <button class="btn btn-primary w-100" ng-click="send()" ng-disabled="loading">
+      {{loading ? lang.loading : lang.send_link}}
+    </button>
+    <hr class="separator">
+    <div class="text-center" style="font-size:.88rem"><a href="#!/login">← Voltar ao login</a></div>
+  </div>
+</div>

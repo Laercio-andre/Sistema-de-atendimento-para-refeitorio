@@ -1,0 +1,95 @@
+<!-- ============================================================
+     dashboard.html
+     ============================================================ -->
+<div class="app-layout">
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <span>🍽</span>
+      <span>Refeitório</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="#!/dashboard"><span class="nav-icon">📊</span> {{lang.dashboard}}</a></li>
+      <li ng-if="canOperate()"><a href="#!/operator/queues"><span class="nav-icon">🎫</span> {{lang.queues}}</a></li>
+      <li ng-if="canAdmin()"><a href="#!/admin/users"><span class="nav-icon">👥</span> {{lang.users}}</a></li>
+      <li ng-if="canAdmin()"><a href="#!/admin/queues"><span class="nav-icon">📋</span> Gerir Filas</a></li>
+      <li ng-if="canAdmin()"><a href="#!/admin/reports"><span class="nav-icon">📈</span> {{lang.reports}}</a></li>
+      <li ng-if="canAdmin()"><a href="#!/admin/settings"><span class="nav-icon">⚙️</span> {{lang.settings}}</a></li>
+      <li><a href="#!/profile"><span class="nav-icon">👤</span> {{lang.profile}}</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <button class="btn btn-outline btn-sm" ng-click="toggleTheme()">
+        {{currentTheme === 'dark' ? '☀️ ' + lang.theme_light : '🌙 ' + lang.theme_dark}}
+      </button>
+      <button class="btn btn-outline btn-sm" ng-click="toggleLang()">
+        🌐 {{langCode === 'pt' ? lang.lang_en : lang.lang_pt}}
+      </button>
+      <button class="btn btn-danger btn-sm" ng-click="logout()">🚪 {{lang.logout}}</button>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="content-wrap">
+    <header class="topbar">
+      <span class="topbar-title">{{lang.dashboard}}</span>
+      <div class="topbar-actions">
+        <span style="font-size:.88rem;color:var(--text-muted)">{{user.name}} · <span class="badge badge-info">{{user.role}}</span></span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page-title">{{lang.dashboard}}</div>
+      <p class="page-subtitle">Resumo do dia — {{today}}</p>
+
+      <!-- Stats do dia -->
+      <div class="stats-grid" ng-if="daily">
+        <div class="stat-card" ng-repeat="q in daily.queues">
+          <div class="stat-number">{{q.served || 0}}</div>
+          <div class="stat-label">{{q.queue_name}} — atendidas</div>
+        </div>
+      </div>
+
+      <!-- Filas activas -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">{{lang.queues}}</span>
+          <a href="#!/operator/queues" class="btn btn-primary btn-sm" ng-if="canOperate()">Ir para operação</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{{lang.queue}}</th>
+                <th>Prefixo</th>
+                <th>{{lang.status}}</th>
+                <th>Em espera</th>
+                <th>Senha actual</th>
+                <th>{{lang.actions}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="q in queues">
+                <td class="fw-600">{{q.name}}</td>
+                <td>{{q.prefix}}</td>
+                <td>
+                  <span class="badge"
+                    ng-class="{'badge-success': q.status==='open', 'badge-warning': q.status==='paused', 'badge-gray': q.status==='closed'}">
+                    {{lang[q.status]}}
+                  </span>
+                </td>
+                <td>{{q.waiting_count || 0}}</td>
+                <td><strong>{{q.current_ticket || '—'}}</strong></td>
+                <td>
+                  <a class="btn btn-outline btn-sm" ng-href="#!/!#/display/{{q.id}}" target="_blank">Visor</a>
+                </td>
+              </tr>
+              <tr ng-if="queues.length === 0">
+                <td colspan="6" class="text-center text-muted" style="padding:24px">Sem filas criadas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

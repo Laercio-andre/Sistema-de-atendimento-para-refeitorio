@@ -1,0 +1,121 @@
+<!-- operator/queues.html -->
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="sidebar-brand"><span>🍽</span><span>Refeitório</span></div>
+    <ul class="sidebar-nav">
+      <li><a href="#!/dashboard">📊 {{lang.dashboard}}</a></li>
+      <li><a href="#!/operator/queues" class="active">🎫 {{lang.queues}}</a></li>
+      <li><a href="#!/profile">👤 {{lang.profile}}</a></li>
+    </ul>
+  </nav>
+  <div class="content-wrap">
+    <header class="topbar">
+      <span class="topbar-title">Operação de Filas</span>
+      <div class="topbar-actions">
+        <span class="badge badge-info" ng-if="selected">{{selected.name}}</span>
+      </div>
+    </header>
+    <main class="main-content">
+      <div class="page-title">Operação de Filas</div>
+
+      <div class="alert alert-info" ng-if="message">{{message}}</div>
+
+      <div class="queue-grid">
+
+        <!-- Lista de filas -->
+        <div>
+          <div class="card-title" style="margin-bottom:12px">Seleccionar fila</div>
+          <div class="queue-list-item"
+               ng-repeat="q in queues"
+               ng-class="{selected: selected && selected.id === q.id}"
+               ng-click="select(q)">
+            <div class="d-flex align-c justify-sb">
+              <span class="fw-600">
+                <span class="queue-status-dot" ng-class="'dot-'+q.status"></span>
+                {{q.name}}
+              </span>
+              <span class="badge badge-gray">{{q.prefix}}</span>
+            </div>
+            <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">
+              <span class="badge"
+                ng-class="{'badge-success':q.status==='open','badge-warning':q.status==='paused','badge-gray':q.status==='closed'}">
+                {{lang[q.status]}}
+              </span>
+              &nbsp; {{q.waiting_count || 0}} em espera
+            </div>
+          </div>
+          <div ng-if="queues.length===0" class="text-muted" style="padding:16px 0;font-size:.9rem">
+            Sem filas disponíveis
+          </div>
+        </div>
+
+        <!-- Painel de controlo da fila seleccionada -->
+        <div ng-if="selected">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">{{selected.name}}</span>
+              <span class="badge"
+                ng-class="{'badge-success':selected.status==='open','badge-warning':selected.status==='paused','badge-gray':selected.status==='closed'}">
+                {{lang[selected.status]}}
+              </span>
+            </div>
+
+            <!-- Senha actual chamada -->
+            <div style="text-align:center;padding:16px 0">
+              <div style="font-size:.85rem;color:var(--text-muted);margin-bottom:6px">{{lang.current_ticket}}</div>
+              <div class="operator-ticket">
+                {{current ? current.code : '—'}}
+              </div>
+              <div style="font-size:.85rem;color:var(--text-muted);margin-top:4px">
+                {{waiting}} {{lang.waiting}}
+              </div>
+            </div>
+
+            <hr class="separator">
+
+            <!-- Acções -->
+            <div style="display:flex;flex-direction:column;gap:12px">
+
+              <!-- Emitir senha -->
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <button class="btn btn-primary"
+                        ng-click="issueTicket()"
+                        ng-disabled="selected.status !== 'open'">
+                  🎫 Emitir senha
+                </button>
+                <label style="display:flex;align-items:center;gap:6px;font-size:.88rem;cursor:pointer">
+                  <input type="checkbox" ng-model="priority"> {{lang.priority}}
+                </label>
+              </div>
+
+              <!-- Chamar próximo -->
+              <button class="btn btn-outline"
+                      ng-click="callNext()"
+                      ng-disabled="selected.status !== 'open'">
+                📣 {{lang.call_next}}
+              </button>
+
+              <!-- Link para visor -->
+              <a class="btn btn-secondary"
+                 ng-href="#!/display/{{selected.id}}"
+                 target="_blank">
+                🖥 Ver visor público
+              </a>
+            </div>
+          </div>
+
+          <!-- Polling indicator -->
+          <p style="font-size:.78rem;color:var(--text-muted);margin-top:10px;text-align:center">
+            Actualização automática a cada 5 segundos
+          </p>
+        </div>
+
+        <!-- Nada seleccionado -->
+        <div ng-if="!selected" class="card" style="display:flex;align-items:center;justify-content:center;min-height:200px">
+          <p class="text-muted">← Seleccione uma fila para operar</p>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
